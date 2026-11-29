@@ -24,3 +24,17 @@ t_huffman *create_huffman() {
 
     return huffman;
 }
+
+void destroy_huffman(t_huffman *huffman) {
+    if (huffman == NULL) {
+        return;
+    }
+
+    destroy_tree(huffman->root);
+
+    for (int i = 0; i < huffman->number_of_codes; i++) {
+        free(huffman->codes[i].code);
+    }
+
+    free(huffman);
+}
