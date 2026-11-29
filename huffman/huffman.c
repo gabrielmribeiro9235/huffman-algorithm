@@ -38,3 +38,22 @@ void destroy_huffman(t_huffman *huffman) {
 
     free(huffman);
 }
+
+void add_item(t_huffman *huffman, char character, int frequency) {
+    if (huffman == NULL || frequency == 0) {
+        return;
+    }
+
+    for (int i = 0; i < huffman->number_of_items; i++) {
+        if (huffman->items[i].character == character) {
+            huffman->items[i].frequency = frequency;
+            huffman->is_calculated = 0;
+            return;
+        }
+    }
+
+    huffman->items[huffman->number_of_items].character = character;
+    huffman->items[huffman->number_of_items].frequency = frequency;
+    huffman->number_of_items++;
+    huffman->is_calculated = 0;
+}
