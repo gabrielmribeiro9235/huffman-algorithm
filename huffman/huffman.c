@@ -60,3 +60,17 @@ void add_item(t_huffman *huffman, char character, int frequency) {
     huffman->number_of_items++;
     huffman->is_calculated = 0;
 }
+
+void clear_huffman(t_huffman *huffman) {
+    if (huffman == NULL) {
+        return;
+    }
+
+    destroy_tree(huffman->root);
+    destroy_codes(huffman->codes, huffman->number_of_codes);
+
+    huffman->root = NULL;
+    huffman->number_of_codes = 0;
+    huffman->number_of_items = 0;
+    huffman->is_calculated = 0;
+}
