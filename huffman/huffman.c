@@ -1,6 +1,16 @@
 #include<stdlib.h>
 #include"huffman.h"
 
+static void destroy_tree(t_node *root) {
+    if (root == NULL) {
+        return;
+    }
+
+    destroy_tree(root->left);
+    destroy_tree(root->right);
+    free(root);
+}
+
 t_huffman *create_huffman() {
     t_huffman *huffman = malloc(sizeof(t_huffman));
     if (huffman == NULL) {
