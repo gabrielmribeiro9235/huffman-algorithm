@@ -11,6 +11,12 @@ static void destroy_tree(t_node *root) {
     free(root);
 }
 
+static void destroy_codes(t_code codes[], int number_of_codes) {
+    for (int i = 0; i < number_of_codes; i++) {
+        free(codes[i].code);
+    }
+}
+
 t_huffman *create_huffman() {
     t_huffman *huffman = malloc(sizeof(t_huffman));
     if (huffman == NULL) {
@@ -31,10 +37,7 @@ void destroy_huffman(t_huffman *huffman) {
     }
 
     destroy_tree(huffman->root);
-
-    for (int i = 0; i < huffman->number_of_codes; i++) {
-        free(huffman->codes[i].code);
-    }
+    destroy_codes(huffman->codes, huffman->number_of_codes);
 
     free(huffman);
 }
