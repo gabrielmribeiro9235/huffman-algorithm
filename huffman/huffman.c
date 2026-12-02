@@ -115,7 +115,7 @@ static t_node* build_tree(t_node **nodes, int number_of_nodes) {
     return nodes[0];
 }
 
-static char* calculate_code(char c, t_node *node) {
+static char* build_code(char c, t_node *node) {
     if (node == NULL) {
         return NULL;
     }
@@ -124,7 +124,7 @@ static char* calculate_code(char c, t_node *node) {
         return "\0";
     }
 
-    char *left = calculate_code(c, node->left);
+    char *left = build_code(c, node->left);
 
     if (left != NULL) {
         char *init = malloc(sizeof(char) * (strlen(left) + 2));
@@ -143,7 +143,7 @@ static char* calculate_code(char c, t_node *node) {
         return strcat(init, left);
     }
 
-    char *right = calculate_code(c, node->right);
+    char *right = build_code(c, node->right);
     if (right != NULL) {
         char *init = malloc(sizeof(char) * (strlen(right) + 2));
         if (init == NULL) {
@@ -164,7 +164,7 @@ static char* calculate_code(char c, t_node *node) {
     return NULL;
 }
 
-static void calculate_codes(t_huffman *huffman) {
+static void build_codes(t_huffman *huffman) {
     if (huffman == NULL) {
         return;
     }
@@ -173,7 +173,7 @@ static void calculate_codes(t_huffman *huffman) {
         char c = huffman->items[i].character;
 
         huffman->codes[huffman->number_of_codes].character = c;
-        huffman->codes[huffman->number_of_codes].code = calculate_code(c, huffman->root);
+        huffman->codes[huffman->number_of_codes].code = build_code(c, huffman->root);
 
         if (huffman->codes[huffman->number_of_codes].code == NULL) {
             destroy_codes(huffman->codes, huffman->number_of_codes);
