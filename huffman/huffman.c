@@ -164,6 +164,28 @@ static char* calculate_code(char c, t_node *node) {
     return NULL;
 }
 
+static void calculate_codes(t_huffman *huffman) {
+    if (huffman == NULL) {
+        return;
+    }
+
+    for (int i = 0; i < huffman->number_of_items; i++) {
+        char c = huffman->items[i].character;
+
+        huffman->codes[huffman->number_of_codes].character = c;
+        huffman->codes[huffman->number_of_codes].code = calculate_code(c, huffman->root);
+
+        if (huffman->codes[huffman->number_of_codes].code == NULL) {
+            destroy_codes(huffman->codes, huffman->number_of_codes);
+            return;
+        }
+
+        huffman->number_of_codes++;
+    }
+
+    huffman->is_calculated = 1;
+}
+
 void destroy_huffman(t_huffman *huffman) {
     if (huffman == NULL) {
         return;
