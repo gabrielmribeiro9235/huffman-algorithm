@@ -216,6 +216,17 @@ void add_item(t_huffman *huffman, char character, int frequency) {
     huffman->is_calculated = 0;
 }
 
+void calculate_huffman(t_huffman *huffman) {
+    t_node **nodes = create_array_of_nodes(huffman);
+    if (nodes == NULL) {
+        return;
+    }
+
+    huffman->root = build_tree(nodes, huffman->number_of_items);
+
+    build_codes(huffman);
+}
+
 void clear_huffman(t_huffman *huffman) {
     if (huffman == NULL) {
         return;
