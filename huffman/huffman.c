@@ -67,6 +67,12 @@ t_huffman *create_huffman() {
     return huffman;
 }
 
+static void remove_node(t_node **nodes, int index_to_remove, int number_of_nodes) {
+    for (int i = index_to_remove; i < number_of_nodes - 1; i++) {
+        nodes[i] = nodes[i+1];
+    }
+}
+
 static t_node* build_tree(t_node **nodes, int number_of_nodes) {
     if (number_of_nodes == 0) {
         return NULL;
@@ -88,14 +94,10 @@ static t_node* build_tree(t_node **nodes, int number_of_nodes) {
         t_node *min_node1 = nodes[min_index1];
         t_node *min_node2 = nodes[min_index2];
 
-        for (int i = min_index2; i < number_of_nodes - 1; i++) {
-            nodes[i] = nodes[i+1];
-        }
+        remove_node(nodes, min_index2, number_of_nodes);
         number_of_nodes--;
 
-        for (int i = min_index1; i < number_of_nodes - 1; i++) {
-            nodes[i] = nodes[i+1];
-        }
+        remove_node(nodes, min_index1, number_of_nodes);
         number_of_nodes--;
 
         t_node *new = create_node('\0', min_node1->frequency + min_node2->frequency);
