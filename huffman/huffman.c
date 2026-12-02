@@ -17,6 +17,30 @@ static void destroy_codes(t_code codes[], int number_of_codes) {
     }
 }
 
+static t_node** create_array_of_nodes(t_huffman *huffman) {
+    if (huffman == NULL) {
+        return NULL;
+    }
+
+    t_node **nodes = malloc(sizeof(t_node*) * huffman->number_of_items);
+    if (nodes == NULL) {
+        return NULL;
+    }
+    int number_of_nodes = 0;
+    for (int i = 0; i < huffman->number_of_items; i++) {
+        nodes[i] = malloc(sizeof(t_node));
+        if (nodes[i] == NULL) {
+            free(nodes);
+            return NULL;
+        }
+        nodes[i]->frequency = huffman->items->frequency;
+        nodes[i]->character = huffman->items->character;
+        number_of_nodes++;
+    }
+
+    return nodes;
+}
+
 t_huffman *create_huffman() {
     t_huffman *huffman = malloc(sizeof(t_huffman));
     if (huffman == NULL) {
