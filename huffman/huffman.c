@@ -1,4 +1,5 @@
 #include<stdlib.h>
+#include<string.h>
 #include"huffman.h"
 
 static void destroy_tree(t_node *root) {
@@ -112,6 +113,55 @@ static t_node* build_tree(t_node **nodes, int number_of_nodes) {
     }
 
     return nodes[0];
+}
+
+static char* calculate_code(char c, t_node *node) {
+    if (node == NULL) {
+        return NULL;
+    }
+
+    if (node->left == NULL && node->right == NULL && node->character == c) {
+        return "\0";
+    }
+
+    char *left = calculate_code(c, node->left);
+
+    if (left != NULL) {
+        char *init = malloc(sizeof(char) * (strlen(left) + 2));
+        if (init == NULL) {
+            free(left);
+            return NULL;
+        }
+
+        init[0] = '0';
+        init[1] = '\0';
+
+        char *code = strcat(init, left);
+
+        free(left);
+
+        return strcat(init, left);
+    }
+
+    char *right = calculate_code(c, node->right);
+    if (right != NULL) {
+        char *init = malloc(sizeof(char) * (strlen(right) + 2));
+        if (init == NULL) {
+            free(right);
+            return NULL;
+        }
+
+        init[0] = '1';
+        init[1] = '\0';
+
+        char *code = strcat(init, right);
+
+        free(right);
+
+        return code;
+    }
+
+    return NULL;
 }
 
 void destroy_huffman(t_huffman *huffman) {
