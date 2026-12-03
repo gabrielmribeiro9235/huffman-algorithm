@@ -316,6 +316,50 @@ void encode(t_huffman *huffman, char *input) {
     printf("%s %.2f%% %.2f%%\n", output, 100 * output_size / (double) size_with_eight_bits, 100 * output_size / (double) min_bits);
 }
 
+void decode(t_huffman *huffman, char *input) {
+    if (huffman == NULL || huffman->is_calculated == 0 || input == NULL || strlen(input) == 0) {
+        return;
+    }
+
+    int input_size = strlen(input);
+
+    char output[input_size + 1];
+    char substring[input_size + 1];
+
+    output[0] = '\0';
+    substring[0] = '\0';
+    int substring_size = 0;
+
+    for (int i = 0; i < input_size; i++) {
+        if (input[i] != '0' && input[i] != '1') {
+            printf("Código inválido\n");
+            return;
+        }
+
+        substring[substring_size++] = input[i];
+        substring[substring_size] = '\0';
+
+        for (int j = 0; j < huffman->number_of_codes; j++) {
+            if (strcmp(huffman->codes[j].code, substring) == 0) {
+                char temp[2] = {huffman->codes[j].character, '\0'};
+                strcat(output, temp);
+
+                substring_size = 0;
+                substring[0] = '\0';
+
+                break;
+            }
+        }
+    }
+
+    if (substring_size > 0) {
+        printf("Código inválido\n");
+        return;
+    }
+
+    printf("%s\n", output);
+}
+
 void clear_huffman(t_huffman *huffman) {
     if (huffman == NULL) {
         return;
