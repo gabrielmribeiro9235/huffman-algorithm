@@ -130,7 +130,7 @@ static char* build_code(char c, t_node *node) {
 
         free(left);
 
-        return strcat(init, left);
+        return code;
     }
 
     char *right = build_code(c, node->right);
