@@ -61,6 +61,10 @@ static t_node** create_array_of_nodes(t_huffman *huffman) {
     for (int i = 0; i < huffman->number_of_items; i++) {
         nodes[i] = create_node(huffman->items[i].character, huffman->items[i].frequency);
         if (nodes[i] == NULL) {
+            for (int j = 0; j < i; j++) {
+                free(nodes[j]);
+            }
+
             free(nodes);
             return NULL;
         }
@@ -112,6 +116,13 @@ static t_node* build_tree(t_node **nodes, int number_of_nodes) {
 
         t_node *new = create_node('\0', min_node1->frequency + min_node2->frequency);
         if (new == NULL) {
+            destroy_tree(min_node1);
+            destroy_tree(min_node2);
+
+            for (int i = 0; i < number_of_nodes; i++) {
+                destroy_tree(nodes[i]);
+            }
+
             return NULL;
         }
 
@@ -294,13 +305,13 @@ void calculate_huffman(t_huffman *huffman) {
 
     huffman->root = build_tree(nodes, huffman->number_of_items);
 
+    free(nodes);
+
     if (huffman->root == NULL) {
         return;
     }
 
     build_codes(huffman);
-
-    free(nodes);
 }
 
 void print_huffman(t_huffman *huffman) {
