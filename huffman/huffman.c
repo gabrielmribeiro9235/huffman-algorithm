@@ -28,6 +28,8 @@ static t_node* create_node(char character, int frequency) {
 
     node->character = character;
     node->frequency = frequency;
+    node->left = NULL;
+    node->right = NULL;
 
     return node;
 }
