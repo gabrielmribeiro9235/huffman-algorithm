@@ -254,6 +254,8 @@ void calculate_huffman(t_huffman *huffman) {
     huffman->root = build_tree(nodes, huffman->number_of_items);
 
     build_codes(huffman);
+
+    free(nodes);
 }
 
 void print_huffman(t_huffman *huffman) {
