@@ -56,20 +56,6 @@ static t_node** create_array_of_nodes(t_huffman *huffman) {
     return nodes;
 }
 
-t_huffman *create_huffman() {
-    t_huffman *huffman = malloc(sizeof(t_huffman));
-    if (huffman == NULL) {
-        return NULL;
-    }
-
-    huffman->number_of_items = 0;
-    huffman->number_of_codes = 0;
-    huffman->is_calculated = 0;
-    huffman->root = NULL;
-
-    return huffman;
-}
-
 static void remove_node(t_node **nodes, int index_to_remove, int number_of_nodes) {
     for (int i = index_to_remove; i < number_of_nodes - 1; i++) {
         nodes[i] = nodes[i+1];
@@ -211,6 +197,20 @@ static int count_characters(char *string) {
     }
 
     return result;
+}
+
+t_huffman *create_huffman() {
+    t_huffman *huffman = malloc(sizeof(t_huffman));
+    if (huffman == NULL) {
+        return NULL;
+    }
+
+    huffman->number_of_items = 0;
+    huffman->number_of_codes = 0;
+    huffman->is_calculated = 0;
+    huffman->root = NULL;
+
+    return huffman;
 }
 
 void destroy_huffman(t_huffman *huffman) {
