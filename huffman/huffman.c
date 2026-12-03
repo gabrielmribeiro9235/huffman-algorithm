@@ -141,7 +141,14 @@ static char* build_code(char c, t_node *node) {
     }
 
     if (node->left == NULL && node->right == NULL && node->character == c) {
-        return "\0";
+        char *code = malloc(1);
+
+        if (code == NULL) {
+            return NULL;
+        }
+
+        code[0] = '\0';
+        return code;
     }
 
     char *left = build_code(c, node->left);
