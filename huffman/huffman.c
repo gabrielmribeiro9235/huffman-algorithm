@@ -1,3 +1,4 @@
+#include<stdio.h>
 #include<stdlib.h>
 #include<string.h>
 #include"huffman.h"
@@ -225,6 +226,26 @@ void calculate_huffman(t_huffman *huffman) {
     huffman->root = build_tree(nodes, huffman->number_of_items);
 
     build_codes(huffman);
+}
+
+void print_huffman(t_huffman *huffman) {
+    if (huffman == NULL || huffman->is_calculated == 0) {
+        return;
+    }
+
+    for (int i = 0; i < huffman->number_of_codes; i++) {
+        t_code current_code = huffman->codes[i];
+        int frequency = 0;
+
+        for (int j = 0; j < huffman->number_of_items; j++) {
+            if (huffman->items[j].character == current_code.character) {
+                frequency = huffman->items[j].frequency;
+                break;
+            }
+        }
+
+        printf("%c com frequencia %d codificado como %s\n", current_code.character, frequency, current_code.code);
+    }
 }
 
 void clear_huffman(t_huffman *huffman) {
