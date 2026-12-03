@@ -355,11 +355,17 @@ void encode(t_huffman *huffman, char *input) {
     output[0] = '\0';
 
     for (int i = 0; i < input_size; i++) {
+        int exists = 0;
         for (int j = 0; j < huffman->number_of_codes; j++) {
             if (input[i] == huffman->codes[j].character) {
                 strcat(output, huffman->codes[j].code);
+                exists = 1;
                 break;
             }
+        }
+        if (!exists) {
+            printf("%c não foi adicionado a tabela de frequências\n", input[i]);
+            return;
         }
     }
 
