@@ -187,6 +187,31 @@ static void build_codes(t_huffman *huffman) {
     huffman->is_calculated = 1;
 }
 
+static int count_characters(char *string) {
+    if (string == NULL) {
+        return 0;
+    }
+
+    int result = 0;
+    int len = strlen(string);
+
+    for (int i = 0; i < len; i++) {
+        int counter = 0;
+
+        for (int j = 0; j < len; j++) {
+            if (string[i] == string[j]) {
+                counter++;
+            }
+        }
+
+        if (counter == 1) {
+            result++;
+        }
+    }
+
+    return result;
+}
+
 void destroy_huffman(t_huffman *huffman) {
     if (huffman == NULL) {
         return;
