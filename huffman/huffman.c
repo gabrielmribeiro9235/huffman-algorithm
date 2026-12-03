@@ -198,15 +198,16 @@ static int count_characters(char *string) {
     int len = strlen(string);
 
     for (int i = 0; i < len; i++) {
-        int counter = 0;
+        int already_counted = 0;
 
-        for (int j = 0; j < len; j++) {
+        for (int j = 0; j < i; j++) {
             if (string[i] == string[j]) {
-                counter++;
+                already_counted = 1;
+                break;
             }
         }
 
-        if (counter == 1) {
+        if (already_counted == 0) {
             result++;
         }
     }
