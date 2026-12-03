@@ -20,6 +20,19 @@ static void destroy_codes(t_code codes[], int number_of_codes) {
     }
 }
 
+static void clear_calculation(t_huffman *huffman) {
+    if (huffman == NULL) {
+        return;
+    }
+
+    destroy_tree(huffman->root);
+    destroy_codes(huffman->codes, huffman->number_of_codes);
+
+    huffman->root = NULL;
+    huffman->number_of_codes = 0;
+    huffman->is_calculated = 0;
+}
+
 static t_node* create_node(char character, int frequency) {
     t_node *node = malloc(sizeof(t_node));
     if (node == NULL) {
