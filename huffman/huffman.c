@@ -56,7 +56,6 @@ static t_node** create_array_of_nodes(t_huffman *huffman) {
     if (nodes == NULL) {
         return NULL;
     }
-    int number_of_nodes = 0;
 
     for (int i = 0; i < huffman->number_of_items; i++) {
         nodes[i] = create_node(huffman->items[i].character, huffman->items[i].frequency);
@@ -68,8 +67,6 @@ static t_node** create_array_of_nodes(t_huffman *huffman) {
             free(nodes);
             return NULL;
         }
-
-        number_of_nodes++;
     }
 
     return nodes;
