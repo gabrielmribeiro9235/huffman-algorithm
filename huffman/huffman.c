@@ -174,7 +174,7 @@ static char* build_code(char c, t_node *node) {
 }
 
 static void build_codes(t_huffman *huffman) {
-    if (huffman == NULL) {
+    if (huffman == NULL || huffman->root == NULL) {
         return;
     }
 
@@ -182,10 +182,20 @@ static void build_codes(t_huffman *huffman) {
         char c = huffman->items[i].character;
 
         huffman->codes[huffman->number_of_codes].character = c;
-        huffman->codes[huffman->number_of_codes].code = build_code(c, huffman->root);
+
+        if (huffman->root->left == NULL && huffman->root->right == NULL) {
+            huffman->codes[huffman->number_of_codes].code = malloc(2);
+
+            if (huffman->codes[huffman->number_of_codes].code != NULL) {
+                strcpy(huffman->codes[huffman->number_of_codes].code, "0");
+            }
+        } else {
+            huffman->codes[huffman->number_of_codes].code = build_code(c, huffman->root);
+        }
 
         if (huffman->codes[huffman->number_of_codes].code == NULL) {
             destroy_codes(huffman->codes, huffman->number_of_codes);
+            huffman->number_of_codes = 0;
             return;
         }
 
