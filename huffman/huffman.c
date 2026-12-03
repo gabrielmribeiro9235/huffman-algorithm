@@ -240,14 +240,15 @@ void destroy_huffman(t_huffman *huffman) {
 }
 
 void add_item(t_huffman *huffman, char character, int frequency) {
-    if (huffman == NULL || frequency == 0) {
+    if (huffman == NULL || frequency <= 0) {
         return;
     }
+
+    clear_calculation(huffman);
 
     for (int i = 0; i < huffman->number_of_items; i++) {
         if (huffman->items[i].character == character) {
             huffman->items[i].frequency = frequency;
-            huffman->is_calculated = 0;
             return;
         }
     }
@@ -255,16 +256,30 @@ void add_item(t_huffman *huffman, char character, int frequency) {
     huffman->items[huffman->number_of_items].character = character;
     huffman->items[huffman->number_of_items].frequency = frequency;
     huffman->number_of_items++;
-    huffman->is_calculated = 0;
 }
 
 void calculate_huffman(t_huffman *huffman) {
+    if (huffman == NULL) {
+        return;
+    }
+
+    clear_calculation(huffman);
+
+    if (huffman->number_of_items == 0) {
+        return;
+    }
+
     t_node **nodes = create_array_of_nodes(huffman);
+
     if (nodes == NULL) {
         return;
     }
 
     huffman->root = build_tree(nodes, huffman->number_of_items);
+
+    if (huffman->root == NULL) {
+        return;
+    }
 
     build_codes(huffman);
 
