@@ -339,39 +339,40 @@ void encode(t_huffman *huffman, char *input) {
         return;
     }
 
-    int size_with_eight_bits = strlen(input) * 8;
+    int input_size = strlen(input);
+    int max_code_size = 0;
 
-    char output[size_with_eight_bits + 1];
+    for (int i = 0; i < huffman->number_of_codes; i++) {
+        int code_size = strlen(huffman->codes[i].code);
+
+        if (code_size > max_code_size) {
+            max_code_size = code_size;
+        }
+    }
+
+    char output[input_size * max_code_size + 1];
 
     output[0] = '\0';
 
-    for (int i = 0; i < strlen(input); i++) {
-        char c = input[i];
-        char *code = NULL;
-
+    for (int i = 0; i < input_size; i++) {
         for (int j = 0; j < huffman->number_of_codes; j++) {
-            if (huffman->codes[j].character == c) {
-                code = huffman->codes[j].code;
+            if (input[i] == huffman->codes[j].character) {
+                strcat(output, huffman->codes[j].code);
                 break;
             }
         }
-
-        if (code == NULL) {
-            printf("Erro! O caractere %c e sua frequência não foram adicionados\n", c);
-            return;
-        }
-
-        strcat(output, code);
     }
-
-    int number_of_diferents_characters = count_characters(input);
-    int bits_per_char = ceil(log2(number_of_diferents_characters));
-    if (bits_per_char == 0) {
-        bits_per_char = 1;
-    }
-    int min_bits = bits_per_char * strlen(input);
 
     int output_size = strlen(output);
+    int distinct_characters = count_characters(input);
+    int min_bits_per_character = ceil(log2(distinct_characters));
+
+    if (min_bits_per_character == 0) {
+        min_bits_per_character = 1;
+    }
+
+    int min_bits = min_bits_per_character * input_size;
+    int size_with_eight_bits = input_size * 8;
 
     printf("%s %.2f%% %.2f%%\n", output, 100 * output_size / (double) size_with_eight_bits, 100 * output_size / (double) min_bits);
 }
