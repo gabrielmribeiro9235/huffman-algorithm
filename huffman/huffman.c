@@ -1,6 +1,7 @@
 #include<stdio.h>
 #include<stdlib.h>
 #include<string.h>
+#include<math.h>
 #include"huffman.h"
 
 static void destroy_tree(t_node *root) {
@@ -271,6 +272,54 @@ void print_huffman(t_huffman *huffman) {
 
         printf("%c com frequencia %d codificado como %s\n", current_code.character, frequency, current_code.code);
     }
+}
+
+void encode(t_huffman *huffman, char *input) {
+    if (huffman == NULL || huffman->is_calculated == 0 || input == NULL) {
+        return;
+    }
+
+    int size_with_eight_bits = strlen(input) * 8;
+
+    char *output = malloc(sizeof(char) * (size_with_eight_bits + 1));
+    if (output == NULL) {
+        return;
+    }
+
+    output[0] = '\0';
+
+    for (int i = 0; i < strlen(input); i++) {
+        char c = input[i];
+        char *code = NULL;
+
+        for (int j = 0; j < huffman->number_of_codes; j++) {
+            if (huffman->codes[j].character == c) {
+                code = huffman->codes[j].code;
+                break;
+            }
+        }
+
+        if (code == NULL) {
+            printf("Erro! O caractere %c e sua frequência não foram adicionados\n", c);
+            free(output);
+            return;
+        }
+
+        strcat(output, code);
+    }
+
+    int number_of_diferents_characters = count_characters(input);
+    int bits_per_char = ceil(log2(number_of_diferents_characters));
+    if (bits_per_char == 0) {
+        bits_per_char = 1;
+    }
+    int min_bits = bits_per_char * strlen(input);
+
+    int output_size = strlen(output);
+
+    printf("%s %.2f%% %.2f%%", output, 100 * output_size / (double) size_with_eight_bits, 100 * output_size / (double) min_bits);
+
+    free(output);
 }
 
 void clear_huffman(t_huffman *huffman) {
