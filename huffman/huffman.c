@@ -275,16 +275,13 @@ void print_huffman(t_huffman *huffman) {
 }
 
 void encode(t_huffman *huffman, char *input) {
-    if (huffman == NULL || huffman->is_calculated == 0 || input == NULL) {
+    if (huffman == NULL || huffman->is_calculated == 0 || input == NULL || strlen(input) == 0) {
         return;
     }
 
     int size_with_eight_bits = strlen(input) * 8;
 
-    char *output = malloc(sizeof(char) * (size_with_eight_bits + 1));
-    if (output == NULL) {
-        return;
-    }
+    char output[size_with_eight_bits + 1];
 
     output[0] = '\0';
 
@@ -301,7 +298,6 @@ void encode(t_huffman *huffman, char *input) {
 
         if (code == NULL) {
             printf("Erro! O caractere %c e sua frequência não foram adicionados\n", c);
-            free(output);
             return;
         }
 
@@ -317,9 +313,7 @@ void encode(t_huffman *huffman, char *input) {
 
     int output_size = strlen(output);
 
-    printf("%s %.2f%% %.2f%%", output, 100 * output_size / (double) size_with_eight_bits, 100 * output_size / (double) min_bits);
-
-    free(output);
+    printf("%s %.2f%% %.2f%%\n", output, 100 * output_size / (double) size_with_eight_bits, 100 * output_size / (double) min_bits);
 }
 
 void clear_huffman(t_huffman *huffman) {
