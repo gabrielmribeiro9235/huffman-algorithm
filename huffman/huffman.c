@@ -98,6 +98,12 @@ static t_node* build_tree(t_node **nodes, int number_of_nodes) {
         t_node *min_node1 = nodes[min_index1];
         t_node *min_node2 = nodes[min_index2];
 
+        if (min_index1 > min_index2) {
+            int temp = min_index1;
+            min_index1 = min_index2;
+            min_index2 = temp;
+        }
+
         remove_node(nodes, min_index2, number_of_nodes);
         number_of_nodes--;
 
